@@ -1,0 +1,340 @@
+<!DOCTYPE html> <html lang="ko"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> G1-loco-manipulation-nav | 김형권 </title> <meta name="author" content="HyeongGwon Kim"> <meta name="description" content="사람 모양 로봇이 선반에서 상자를 집어, 지시받은 통까지 걸어가 넣습니다. 걷기, 길 찾기, 집기를 하나로 이은 프로젝트"> <meta name="keywords" content="김형권, HyeongGwon Kim, 임베디드, C++, Physical AI, 로보틱스, 포트폴리오"> <meta property="og:site_name" content="김형권"> <meta property="og:type" content="website"> <meta property="og:title" content="김형권 | G1-loco-manipulation-nav"> <meta property="og:url" content="https://hyeonggwon.github.io/ko/projects/g1-loco-manipulation-nav/"> <meta property="og:description" content="사람 모양 로봇이 선반에서 상자를 집어, 지시받은 통까지 걸어가 넣습니다. 걷기, 길 찾기, 집기를 하나로 이은 프로젝트"> <meta property="og:image" content="https://hyeonggwon.github.io/assets/img/projects/stack-card.jpg"> <meta property="og:locale" content="ko"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="G1-loco-manipulation-nav"> <meta name="twitter:description" content="사람 모양 로봇이 선반에서 상자를 집어, 지시받은 통까지 걸어가 넣습니다. 걷기, 길 찾기, 집기를 하나로 이은 프로젝트"> <meta name="twitter:image" content="https://hyeonggwon.github.io/assets/img/projects/stack-card.jpg"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A4%96&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://hyeonggwon.github.io/ko/projects/g1-loco-manipulation-nav/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> <link rel="stylesheet" href="/assets/al_email_protect/css/email-protect.css"> </head> <body class="fixed-top-nav sticky-bottom-footer"> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/ko/"> 김형권 </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/ko/">소개 </a> </li> <li class="nav-item active"> <a class="nav-link" href="/ko/projects/">프로젝트 <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/ko/cv/">CV </a> </li> <li class="nav-item"> <a class="nav-link" href="/projects/g1-loco-manipulation-nav/" lang="en" hreflang="en">English</a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <script>
+    window.addEventListener('load', () => {
+      const ninja = document.querySelector('ninja-keys');
+      const ko = document.documentElement.lang === 'ko';
+      ninja.data = ninja.data.filter(({ handler }) => {
+        const to = String(handler).match(/location\.href = "(\/[^"]*)"/);
+        return !to || to[1].startsWith('/ko/') === ko;
+      });
+    });
+  </script> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">G1-loco-manipulation-nav</h1> <p class="post-description">사람 모양 로봇이 선반에서 상자를 집어, 지시받은 통까지 걸어가 넣습니다. 걷기, 길 찾기, 집기를 하나로 이은 프로젝트</p> </header> <article> <table> <thead> <tr> <th>시기</th> <th>2026년 9~11월</th> </tr> </thead> <tbody> <tr> <td>소속</td> <td>델타엑스</td> </tr> <tr> <td>로봇</td> <td>Unitree G1 (시뮬레이션)</td> </tr> <tr> <td>역할</td> <td>전체 구조와 단계 결정, 구현 지시, 지도를 만들기 위한 로봇 운전, 실패 장면 관찰, 재학습 방향과 최종 모델 결정, 성공 판정 기준</td> </tr> <tr> <td>기술</td> <td>Isaac Sim, ROS 2, Nav2, GR00T 파인튜닝, LiDAR 위치 추정, MQTT(VDA5050), Docker</td> </tr> </tbody> </table> <p>G1은 키가 130cm쯤 되는 사람 모양 로봇입니다. 이 로봇이 선반에서 상자를 집고, 지시받은 통까지 걸어가, 통에 넣는 일을 처음부터 끝까지 이어서 하게 만들었습니다. 실제 로봇에 올리기 전 단계로, 모든 시험은 시뮬레이터 속 창고에서 했습니다.</p> <figure> <video src="/assets/video/g1-mission-stack.mp4" class="img-fluid rounded z-depth-1" width="auto" height="auto" title="G1이 상자를 집어 통으로 옮기는 시뮬레이션" controls="" loop="" muted=""></video> <figcaption class="caption">상자를 10번 옮기는 마지막 시험을 30초로 줄인 영상. 왼쪽은 위에서 본 창고, 오른쪽은 로봇의 머리 카메라입니다. 탁자 위의 납작한 파란 것이 상자를 넣을 통입니다.</figcaption> </figure> <h3 id="왜-시작했나">왜 시작했나</h3> <p>휴머노이드에게 물건 나르기를 맡기려면 걷기, 집기, 놓기가 끊기지 않고 이어져야 합니다. NVIDIA가 G1용으로 공개한 AI 모델이 이 일을 할 수 있었지만, 오른쪽에 있는 통 하나에 넣는 것만 배운 상태였습니다. 이 모델에서 출발해, 여러 곳에 있는 통 가운데 지시받은 곳으로 상자를 옮기는 것을 목표로 잡았습니다.</p> <h3 id="1단계-ai-모델-하나에-모두-맡기기-9월">1단계: AI 모델 하나에 모두 맡기기 (9월)</h3> <p>이 모델은 카메라 영상과 말로 된 지시를 받아 로봇의 동작을 바로 냅니다. 이런 모델을 VLA라고 합니다. 왼쪽과 뒤에 있는 통에도 넣을 수 있도록 다시 학습시켰습니다. 학습에 쓸 시연은 사람이 조종한 기록 1개를 시뮬레이터에서 변형해 통 위치마다 100개씩 만들었습니다.</p> <figure> <video src="/assets/video/bin-left-compare.mp4" class="img-fluid rounded z-depth-1" width="auto" height="auto" title="왼쪽 통에 넣기: 공개 모델과 다시 학습한 모델 비교" controls="" loop="" muted=""></video> <figcaption class="caption">왼쪽에 있는 통에 넣으라고 시킨 장면. 공개 모델은 상자를 들고 반대쪽으로 걸어 나가고, 다시 학습한 모델은 왼쪽으로 돌아 상자를 통으로 내립니다. 통이 하나만 있는 장면으로 먼저 학습한 모델입니다.</figcaption> </figure> <p>통 3개가 한꺼번에 보이는 장면으로 다시 학습시키자, 이번에는 ‘왼쪽’ 지시만 16번 모두 실패했습니다. 왼쪽으로 도는 속도가 시연의 3분의 1도 안 되는 값에서 잘리고 있었습니다. 오른쪽 통만 쓰던 공개 모델의 설정을 그대로 물려받은 탓이었습니다. 이 설정을 고치고 통의 배치와 상자를 놓는 자리도 바꾼 뒤, 마지막 평가에서는 지시마다 16번 가운데 오른쪽 16번, 왼쪽 10번, 뒤 16번 성공했습니다. 상자가 통 벽에 걸친 경우를 빼고 바닥에 제대로 놓은 것만 세면 12번, 6번, 10번입니다.</p> <p>모델 하나에 모두 맡기는 방식의 한계도 보였습니다. 통이 하나만 있는 장면으로 학습한 모델에, 통은 왼쪽에 있는데 “오른쪽 통에 넣어”라고 시키는 식으로 48번을 시험했습니다. 어긋난 지시를 거부한 적은 한 번도 없었습니다. 통이 정말 거기 있는지 확인하지 않고 움직인다는 뜻입니다.</p> <p>1단계에 쓴 공개 모델(GR00T N1.6)은 연구와 평가에만 쓸 수 있는 라이선스라, 1단계의 결과는 실험에만 썼습니다. 2단계에서는 상업적으로도 쓸 수 있는 N1.7로 바꿨습니다.</p> <h3 id="2단계-역할-나누기-1011월">2단계: 역할 나누기 (10~11월)</h3> <p>그래서 어느 통으로 갈지는 미션이 정하고, 그곳까지는 지도를 보며 걸어가게 했습니다. AI 모델에는 집기와 놓기만 맡겼습니다.</p> <table> <thead> <tr> <th>맡은 일</th> <th>하는 일</th> <th>사용한 것</th> </tr> </thead> <tbody> <tr> <td>미션</td> <td>어디로 가서 무엇을 할지 순서대로 지시</td> <td>NVIDIA Mission Control</td> </tr> <tr> <td>이동</td> <td>지도에서 자기 위치를 알고 길을 찾기</td> <td>Nav2, LiDAR 위치 추정</td> </tr> <tr> <td>집기와 놓기</td> <td>카메라를 보며 팔과 손을 움직이기</td> <td>이 일에 맞게 다시 학습시킨 NVIDIA GR00T N1.7</td> </tr> <tr> <td>걷기</td> <td>넘어지지 않게 다리를 움직이기</td> <td>공개 보행 모델 AGILE</td> </tr> </tbody> </table> <p>각각은 따로 만들어진 것이라 바로 이어지지 않습니다. 그래서 시뮬레이터와 로봇 소프트웨어를 잇는 프로그램과, 도착하면 집기로 넘기고 다 집으면 다시 걷게 하는 작업 서버를 설계하고 구현을 지시했습니다.</p> <figure> <picture> <source class="responsive-img-srcset" srcset="/assets/img/projects/g1-stack-480.webp 480w,/assets/img/projects/g1-stack-800.webp 800w,/assets/img/projects/g1-stack-1400.webp 1400w," type="image/webp" sizes="95vw"></source> <img src="/assets/img/projects/g1-stack.png" class="img-fluid rounded z-depth-1" width="100%" height="auto" alt="클라우드 미션에서 미션 클라이언트를 거쳐 이동과 작업 서버로 나뉘고, 전신 제어를 지나 G1으로 이어지는 구조" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> <figcaption class="caption">전체 구조. 파란 상자가 이 프로젝트에서 만들거나 고친 부분입니다.</figcaption> </figure> <h3 id="연결하면서-푼-문제">연결하면서 푼 문제</h3> <p><strong>걸으면 자기 위치를 잃었습니다.</strong> 통까지 가려면 지도에서 자기가 어디 있는지 알아야 하는데, 휴머노이드는 걸을 때마다 몸이 흔들립니다. 카메라로 만든 지도는 60cm나 어긋나서, 레이저로 주변까지의 거리를 재는 LiDAR로 바꿨습니다. 이 프로젝트의 설정에서 켜 둔 센서 보정이 이 LiDAR와 맞지 않는 것도 찾아 껐습니다. 그 뒤 31개 구간을 걷는 시험을 두 번 모두 완주했고, 위치 오차는 중앙값 1.6~1.7cm, 최대 27.7cm였습니다.</p> <p><strong>통 앞까지 와서 60초 동안 서 있었습니다.</strong> 놓기 53번 가운데 17번이 그랬습니다. 모델을 가르친 시연 359개를 확인해 보니, 전부 처음 1초 동안 로봇이 가만히 서 있었습니다. 모델이 서 있는 것까지 따라 배웠다고 보고 그 1초만 잘라 다시 학습시켰습니다. 그 뒤 놓기 12번에서는 한 번도 멈추지 않았습니다.</p> <p><strong>아직 걷는 중인데 도착했다고 보고했습니다.</strong> 도착 보고가 실제보다 19~40초 빨랐습니다. 미션을 받는 공개 프로그램이 이전 명령의 번호를 지우지 않는 버그였습니다. 한 줄을 고치자 도착하고 1초 안에 보고했습니다.</p> <h3 id="결과">결과</h3> <p>선반의 상자를 통 5개 가운데 지시받은 곳으로 옮기는 일을 10번 시험했습니다. 한 번 옮길 때 세 번까지 시도할 수 있고, 다시 시도할 때는 로봇과 상자를 시작 자리로 되돌립니다. 성공했는지는 시뮬레이터가 판정했습니다.</p> <table> <thead> <tr> <th> </th> <th style="text-align: right">처음 연결했을 때 (10월 24일)</th> <th style="text-align: right">마지막 (11월 3일)</th> </tr> </thead> <tbody> <tr> <td>옮긴 횟수</td> <td style="text-align: right">3/10</td> <td style="text-align: right"><strong>9/10</strong></td> </tr> </tbody> </table> <p>마지막 시험에서 첫 시도에 옮긴 것은 7번이고, 넘어진 적은 없습니다.</p> <h3 id="한계">한계</h3> <ul> <li>실제 로봇에서는 돌리지 않았습니다.</li> <li>창고의 모습과 통 위치가 고정돼 있고, 장애물을 피하는 기능은 없습니다.</li> <li>집기를 멈출 때와 놓기가 끝났는지 판단할 때는 시뮬레이터가 알려 주는 정답을 썼습니다.</li> <li>통이 실제로 있는지 보고 없으면 거부하는 기능은 설계만 했습니다. 정해 둔 통 위치로 걸어가게 해서 1단계의 문제를 피했습니다.</li> <li>두 시험은 한 번씩만 했고, 그 사이에 여러 가지를 함께 바꿨습니다.</li> </ul> <p><small>사용한 공개 구성요소: NVIDIA Isaac Sim, Isaac Lab-Arena, Isaac Lab Mimic, Isaac ROS, GR00T N1.6(비상업 라이선스)과 N1.7, HOMIE v2 보행 정책(1단계, OpenHomie 프로젝트는 CC BY-NC 4.0), AGILE 보행 정책, Nav2, GLIM(MIT), lidar_localization_ros2(BSD-2-Clause, 일부 수정), <a href="https://huggingface.co/datasets/nvidia/Arena-G1-Loco-Manipulation-Task" rel="external nofollow noopener" target="_blank">Arena-G1-Loco-Manipulation-Task</a>(NVIDIA, CC BY 4.0, 시연을 변형해 새로 생성). 로봇 모델: Unitree G1. 영상 속 창고는 NVIDIA Isaac Sim과 Isaac Lab-Arena의 에셋을 렌더링한 것입니다.</small></p> </article> </div> </div> <footer class="sticky-bottom mt-5" role="contentinfo"> <div class="container"> © Copyright 2026 HyeongGwon Kim. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "About",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-프로젝트",
+          title: "프로젝트",
+          description: "로봇을 비롯해 회사에서 만든 것, 혼자 만든 것, 학교와 교육 과정에서 만든 것",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/ko/projects/";
+          },
+        },{id: "nav-projects",
+          title: "Projects",
+          description: "Robotics and other company work, things I built on my own, and projects from school and training courses",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "경력, 학력, 기술",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/ko/cv/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Experience, education and skills",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv/";
+          },
+        },{id: "projects-configuration-management-for-an-automotive-actuator-a-spice-cl1",
+          title: 'Configuration Management for an Automotive Actuator (A-SPICE CL1)',
+          description: "A project that achieved A-SPICE CL1. I handled configuration management (CM) in the development of an actuator used in vehicles",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/actuator-aspice-cm/";
+            },},{id: "projects-ai-browser-agent-server",
+          title: 'AI Browser Agent Server',
+          description: "An agent server that takes natural language requests and operates the browser for the user",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ai-agent-server/";
+            },},{id: "projects-ai-ad-server",
+          title: 'AI Ad Server',
+          description: "A multi-stage inference server that listens to audio and finds good points to insert ads",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ai-inference-pipeline/";
+            },},{id: "projects-ccnc-in-vehicle-browser",
+          title: 'ccNC In-Vehicle Browser',
+          description: "Maintenance and new features for a Chromium-based browser used in production cars",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ccnc-browser/";
+            },},{id: "projects-in-vehicle-video-call-app-ces-2025",
+          title: 'In-Vehicle Video Call App (CES 2025)',
+          description: "An Android app for video calls in the car, demonstrated at CES 2025",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ces-video-call/";
+            },},{id: "projects-claude-code-harness",
+          title: 'Claude Code Harness',
+          description: "Development tools that run agents in separate stages, from planning to PR",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/claude-code-harness/";
+            },},{id: "projects-college-projects",
+          title: 'College Projects',
+          description: "An LED clock, a Go-Stop card game, a social network, a movie information search site, and more",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/college-projects/";
+            },},{id: "projects-dex-locomotion",
+          title: 'dex-locomotion',
+          description: "Teaching a humanoid with five-fingered hands to grasp a part, walk over and show it to a camera. The core problem is walking without dropping it. In progress",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/dex-locomotion/";
+            },},{id: "projects-driver-inattention-detection-software-design-and-verification-a-spice-cl1",
+          title: 'Driver Inattention Detection Software: Design and Verification (A-SPICE CL1)',
+          description: "A project that achieved A-SPICE CL1. I handled five stages (SWE.2 to SWE.6), from design documents to testing, for software that watches the driver through an in-cabin camera",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/driver-monitoring-aspice/";
+            },},{id: "projects-doctrine-based-faith-q-amp-a-bot",
+          title: 'Doctrine-Based Faith Q&amp;amp;A Bot',
+          description: "A RAG chatbot that bases its answers on passages it finds in doctrinal documents and the Bible",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/faith-counselling-bot/";
+            },},{id: "projects-g1-loco-manipulation-nav",
+          title: 'G1-loco-manipulation-nav',
+          description: "A humanoid robot picks a box off a shelf, walks to the bin it is told to use, and puts the box in. The project joins walking, navigation and picking into one task",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/g1-loco-manipulation-nav/";
+            },},{id: "projects-automotive-gps-firmware",
+          title: 'Automotive GPS Firmware',
+          description: "Firmware for an in-vehicle device that sends its location over LTE. It keeps data when the connection drops, which cut data loss from 10% or more to under 6%",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/gps-firmware/";
+            },},{id: "projects-차량용-액추에이터-형상관리-a-spice-cl1",
+          title: '차량용 액추에이터 형상관리 (A-SPICE CL1)',
+          description: "A-SPICE CL1을 받은 프로젝트. 차량에 들어가는 액추에이터 개발에서 형상관리(CM)를 맡음",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/actuator-aspice-cm/";
+            },},{id: "projects-ai-브라우저-에이전트-서버",
+          title: 'AI 브라우저 에이전트 서버',
+          description: "자연어 요청을 받아 브라우저를 대신 조작하는 에이전트 서버",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ai-agent-server/";
+            },},{id: "projects-ai-광고-서버",
+          title: 'AI 광고 서버',
+          description: "오디오를 듣고 광고를 넣기 좋은 지점을 찾아 주는 다단계 추론 서버",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ai-inference-pipeline/";
+            },},{id: "projects-차량용-ccnc-브라우저",
+          title: '차량용 ccNC 브라우저',
+          description: "양산차에 들어가는 Chromium 기반 브라우저의 유지보수와 신기능 개발",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ccnc-browser/";
+            },},{id: "projects-차량용-화상회의-앱-ces-2025",
+          title: '차량용 화상회의 앱 (CES 2025)',
+          description: "CES 2025에서 시연한 차량 내 화상회의 Android 앱",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ces-video-call/";
+            },},{id: "projects-claude-code-하네스",
+          title: 'Claude Code 하네스',
+          description: "기획부터 PR까지 여러 단계로 나눠 에이전트를 돌리는 개발 도구",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/claude-code-harness/";
+            },},{id: "projects-대학-때-만든-것들",
+          title: '대학 때 만든 것들',
+          description: "LED 시계, 고스톱 게임, SNS, 영화 정보 검색 사이트 등",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/college-projects/";
+            },},{id: "projects-dex-locomotion",
+          title: 'dex-locomotion',
+          description: "다섯 손가락 손을 단 로봇이 부품을 쥐고 걸어가 카메라에 비추게 만드는 프로젝트. 떨어뜨리지 않고 걷는 것이 핵심이며 진행 중",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/dex-locomotion/";
+            },},{id: "projects-운전자-부주의-감지-sw-설계-검증-a-spice-cl1",
+          title: '운전자 부주의 감지 SW 설계·검증 (A-SPICE CL1)',
+          description: "A-SPICE CL1을 받은 프로젝트. 차량 실내 카메라로 운전자를 보는 소프트웨어의 설계 문서부터 시험까지 다섯 단계(SWE.2~SWE.6)를 맡음",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/driver-monitoring-aspice/";
+            },},{id: "projects-교리-기반-신앙상담-봇",
+          title: '교리 기반 신앙상담 봇',
+          description: "교리 문서와 성경에서 근거를 찾아 답하는 RAG 챗봇",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/faith-counselling-bot/";
+            },},{id: "projects-g1-loco-manipulation-nav",
+          title: 'G1-loco-manipulation-nav',
+          description: "사람 모양 로봇이 선반에서 상자를 집어, 지시받은 통까지 걸어가 넣습니다. 걷기, 길 찾기, 집기를 하나로 이은 프로젝트",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/g1-loco-manipulation-nav/";
+            },},{id: "projects-차량용-gps-펌웨어",
+          title: '차량용 GPS 펌웨어',
+          description: "위치를 LTE로 보내는 차량 단말기의 펌웨어. 통신이 끊겨도 데이터가 남게 해 소실률을 10% 이상에서 6% 미만으로 줄임",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/gps-firmware/";
+            },},{id: "projects-농기계-텔레매틱스-서버",
+          title: '농기계 텔레매틱스 서버',
+          description: "농기계 단말기가 MQTT로 보내는 데이터를 해석해 DB에 저장하는 서버",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/mqtt-telematics/";
+            },},{id: "projects-ai-에이전트-5개로-로봇-실험-돌리기",
+          title: 'AI 에이전트 5개로 로봇 실험 돌리기',
+          description: "역할을 나눈 에이전트와 승인 관문으로, 혼자서도 실험 숫자를 믿을 수 있게 만든 작업 방식",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/one-person-lab/";
+            },},{id: "projects-르노-pickjoy",
+          title: '르노 PickJoy',
+          description: "르노 양산차에 탑재된 웹 게임 앱. 출시 후 3개월간 이슈 리포트 0건",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/pickjoy/";
+            },},{id: "projects-push-and-fall-recovery",
+          title: 'push-and-fall-recovery',
+          description: "한 휴머노이드에게는 밀려도 버티는 법을, 다른 휴머노이드에게는 넘어진 뒤 일어나는 법을 강화학습으로 가르친 프로젝트",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/push-and-fall-recovery/";
+            },},{id: "projects-ai-큐티-앱-qt-coach",
+          title: 'AI 큐티 앱 (QT Coach)',
+          description: "성경을 묵상하다 생긴 질문에 답하는 앱과 서버. 완성하지 못하고 멈춤",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/qt-coach/";
+            },},{id: "projects-차량-시트-제어-앱",
+          title: '차량 시트 제어 앱',
+          description: "시트와 발열체를 블루투스로 조작하는 Android 앱",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/seat-control-app/";
+            },},{id: "projects-오늘의-식탁",
+          title: '오늘의 식탁',
+          description: "6명이 함께 만든 맛집 추천 사이트. 기능 개발과 DB 모델링 담당",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/todays-table/";
+            },},{id: "projects-알고리즘-트레이딩-봇",
+          title: '알고리즘 트레이딩 봇',
+          description: "미래 정보가 섞이지 않게 설계한 백테스트 엔진과 모의·실거래 봇",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/trading-bot/";
+            },},{id: "projects-u-blox-agps-펌웨어",
+          title: 'u-blox AGPS 펌웨어',
+          description: "GPS 모듈에 위성 정보를 미리 넣어 주는 AGPS를, 물어볼 사람 없이 문서를 보며 C로 구현",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/ublox-agps/";
+            },},{id: "projects-밸브-유량-자동-평가-시스템",
+          title: '밸브 유량 자동 평가 시스템',
+          description: "장비 선정부터 밸브 제어, 센서 보정, 결과 저장까지 혼자 만든 사내 평가 시스템",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/valve-flow-tester/";
+            },},{id: "projects-ai-모델이-느리면-로봇은-얼마나-실패할까",
+          title: 'AI 모델이 느리면 로봇은 얼마나 실패할까',
+          description: "계산이 늦는 동안 물체가 움직이면 성공률이 얼마나 떨어지는지 공개 벤치마크로 재 본 실험",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/vla-latency/";
+            },},{id: "projects-주간-ai-트렌드",
+          title: '주간 AI 트렌드',
+          description: "2026년 4월부터 9월까지 AI 소식을 주 단위로 모은 아카이브",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/weekly-ai-trends/";
+            },},{id: "projects-풍력-발전량-하루-전-예측",
+          title: '풍력 발전량 하루 전 예측',
+          description: "날씨 예보 세 개를 합쳐 내일의 시간별 발전량을 예측",
+          section: "Projects",handler: () => {
+              window.location.href = "/ko/projects/wind-power-forecast/";
+            },},{id: "projects-farm-machinery-telematics-server",
+          title: 'Farm Machinery Telematics Server',
+          description: "A server that decodes data sent over MQTT by devices on farm machinery and stores it in a database",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/mqtt-telematics/";
+            },},{id: "projects-running-robot-experiments-with-five-ai-agents",
+          title: 'Running Robot Experiments with Five AI Agents',
+          description: "A way of working with role-based agents and approval gates, so I can trust the experiment numbers even when I work alone",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/one-person-lab/";
+            },},{id: "projects-renault-pickjoy",
+          title: 'Renault PickJoy',
+          description: "A web game app installed in Renault production cars. Zero issue reports in the three months after release",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/pickjoy/";
+            },},{id: "projects-push-and-fall-recovery",
+          title: 'push-and-fall-recovery',
+          description: "A reinforcement learning project that taught one humanoid to stay standing when pushed and another to get up after a fall",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/push-and-fall-recovery/";
+            },},{id: "projects-qt-coach-a-bible-meditation-app",
+          title: 'QT Coach, a Bible Meditation App',
+          description: "An app and server that answer questions that come up while meditating on the Bible. Stopped before completion",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/qt-coach/";
+            },},{id: "projects-car-seat-control-app",
+          title: 'Car Seat Control App',
+          description: "An Android app that controls a seat and a heating element over Bluetooth",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/seat-control-app/";
+            },},{id: "projects-today-39-s-table",
+          title: 'Today&amp;#39;s Table',
+          description: "A restaurant recommendation site built by a team of six. I worked on feature development and database modeling",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/todays-table/";
+            },},{id: "projects-algorithmic-trading-bot",
+          title: 'Algorithmic Trading Bot',
+          description: "A backtest engine designed to keep future data out, plus paper and live trading bots",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/trading-bot/";
+            },},{id: "projects-u-blox-agps-firmware",
+          title: 'u-blox AGPS Firmware',
+          description: "AGPS, which loads satellite data into a GPS module in advance, implemented in C from the documentation with no one to ask",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ublox-agps/";
+            },},{id: "projects-automated-valve-flow-test-system",
+          title: 'Automated Valve Flow Test System',
+          description: "An in-house test system I built alone, from choosing the equipment to valve control, sensor calibration, and saving results",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/valve-flow-tester/";
+            },},{id: "projects-how-much-does-a-slow-ai-model-hurt-a-robot",
+          title: 'How Much Does a Slow AI Model Hurt a Robot?',
+          description: "An experiment on a public benchmark, measuring how far the success rate drops when objects move while the model is still computing",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/vla-latency/";
+            },},{id: "projects-weekly-ai-trends",
+          title: 'Weekly AI Trends',
+          description: "An archive of AI news collected week by week from April to September 2026",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/weekly-ai-trends/";
+            },},{id: "projects-day-ahead-wind-power-forecast",
+          title: 'Day-Ahead Wind Power Forecast',
+          description: "Combining three weather forecasts to predict tomorrow&#39;s hourly wind power output",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/wind-power-forecast/";
+            },},{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> <script defer src="/assets/al_email_protect/js/email-protect.js"></script> </body> </html>
