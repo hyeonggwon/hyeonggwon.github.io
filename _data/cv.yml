@@ -1,189 +1,91 @@
 cv:
-  name: Albert Einstein
-  label: Scientist
-  email: einstein@example.com
-  location: Princeton, NJ
-  image: ""
-  summary: A German-born theoretical physicist, widely ranked among the greatest and most influential scientists of all time
-
-  social_networks:
-    - network: X
-      username: AlbertEinstein
-    - network: GitHub
-      username: example
-    - network: LinkedIn
-      username: example
-
-  address:
-    street: 2712 Broadway St
-    city: San Francisco
-    region: California
-    postalCode: CA 94115
-    countryCode: US
+  name: HyeongGwon Kim
+  label: Embedded AI Engineer
+  website: https://hyeonggwon.github.io
+  summary: At DeltaX, I am working in simulation on getting humanoid robots to pick up, hold, and carry objects. Before that, my work connected hardware and application software, from automotive GPS firmware (RTOS/C) and a Chromium-based browser for production cars (C++/QML) to an AI inference pipeline and an agent server.
 
   sections:
-    Education:
-      - institution: University of Zurich
-        location: Zurich, Switzerland
-        url: https://www.uzh.ch/
-        area: Physics
-        studyType: PhD
-        start_date: 1900
-        end_date: 1905
-        score: ""
-        courses: "Theory of Relativity"
-        highlights:
-          - Description 1.
-          - Description 2.
-
-      - institution: Eidgenössische Technische Hochschule
-        location: Zurich, Switzerland
-        area: Physics
-        studyType: Federal teaching diploma
-        start_date: 1896
-        end_date: 1900
-        highlights:
-          - Description 1.
-          - Description 2.
-
     Experience:
-      - company: Institute for Advanced Study, Princeton University
-        position: Professor of Theoretical Physics
-        location: Princeton University, NJ
-        start_date: 1933
-        end_date: 1955
-        summary: Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.
+      - company: DeltaX
+        position: Embedded AI Engineer
+        start_date: 2026
         highlights:
-          - Relativity
-          - Description 2.
+          - "[G1-loco-manipulation-nav](/projects/g1-loco-manipulation-nav/): Designed a system that connects task instructions, navigation, grasping, and walking, and directed its implementation, so that a Unitree G1 humanoid robot carries a box from a shelf to the bin it is told to use. In tests of 10 box moves, it completed 3 when the parts were first connected and 9 at the end (including retries, in simulation)"
+          - "[dex-locomotion](/projects/dex-locomotion/): A project to get a G1 with five-fingered hands to grasp a part, walk with it, and show it to a camera. In progress (in simulation)"
+          - "[push-and-fall-recovery](/projects/push-and-fall-recovery/): Trained a ROBOTIS K1 with reinforcement learning to get up on its own after a fall. It was dropped 64 times and got up every time (in simulation)"
+          - "[How Much Does a Slow AI Model Hurt a Robot?](/projects/vla-latency/): Measured on the public LIBERO-Dynamic benchmark how latency lowers the success rate of a VLA model, from 71.7% with no latency to 23.1% at 450 ms (in simulation)"
+          - "[Driver Inattention Detection Software: Design and Verification (A-SPICE CL1)](/projects/driver-monitoring-aspice/): Achieved A-SPICE CL1 (Dec 2026). Responsible for SWE.2 to SWE.6. Co-wrote the architectural design document, wrote the detailed design document, wrote the documents and test code for unit, integration, and software verification, and automated testing on the real board (C/C++)"
 
-      - company: California Institute of Technology
-        position: Visiting Professor
-        location: Pasadena, California, US
-        start_date: 1933
-        end_date: 1933
+      - company: Obigo
+        position: Software Engineer
+        start_date: 2024-02
+        end_date: 2026
+        summary: Developed embedded automotive software and AI servers
         highlights:
-          - Description 1.
-          - Description 2.
+          - "[AI Browser Agent Server](/projects/ai-agent-server/): A server that operates a browser and manages task state with a LangGraph state machine"
+          - "[AI Ad Server](/projects/ai-inference-pipeline/): Designed and built a multi-stage inference server that finds points in audio to insert ads, with 80% accuracy (human evaluation)"
+          - "[ccNC In-Vehicle Browser](/projects/ccnc-browser/): Maintained a Chromium-based browser for production cars and developed new features such as a viewing mode (C++/QML)"
+          - "[Renault PickJoy](/projects/pickjoy/): Developed a web game app for production cars, with zero issue reports in the three months after release"
+          - "[In-Vehicle Video Call App (CES 2025)](/projects/ces-video-call/): Developed an Android app for a CES 2025 demo"
 
-      - company: Kaiser Wilhelm Institute for Physics
-        position: Director
-        location: Berlin, Germany
-        start_date: 1917
-        end_date: 1933
-
-      - company: Karl-Ferdinand University
-        position: Professor of Theoretical Physics
-        location: Prague, Czechoslovakia
-        start_date: 1911
-        end_date: 1917
-
-      - company: University of Zurich
-        position: Associate Professor of Theoretical Physics
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
-
-    Volunteer:
-      - company: People's Climate March
-        position: Lead Organizer
-        location: Zurich, Switzerland
-        start_date: 2014-04-01
-        end_date: 2015-07-01
-        summary: Lead organizer for the New York City branch of the People's Climate March, the largest climate march in history.
+      - company: UNICK
+        position: Research Engineer
+        start_date: 2022-06
+        end_date: 2024-02
+        summary: Developed embedded firmware, an automated valve flow test system, an MQTT server, and an Android app
         highlights:
-          - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
-          - "Men of the year 2014 by Time magazine"
+          - "[Configuration Management for an Automotive Actuator (A-SPICE CL1)](/projects/actuator-aspice-cm/): Responsible for configuration management (CM) in a project that achieved A-SPICE CL1. Version, branch, and repository management, baselines, status checks and reports, and configuration audits"
+          - "[Automotive GPS Firmware](/projects/gps-firmware/): Cut data loss from 10% or more to under 6% (C/RTOS)"
+          - "[u-blox AGPS Firmware](/projects/ublox-agps/): Implemented AGPS, which loads satellite data into the GPS module in advance, and an NMEA parser (C)"
+          - "[Automated Valve Flow Test System](/projects/valve-flow-tester/): Controlled the actuator over LIN, developed the system alone, and made testing at least 1.5 times as fast"
+          - "[Farm Machinery Telematics Server](/projects/mqtt-telematics/): Decoded and stored device data received over MQTT (Python/Docker)"
+          - "[Car Seat Control App](/projects/seat-control-app/): An Android app that controls a seat and a heating element over BLE (Java)"
 
-    Awards:
-      - title: Nobel Prize in Physics
-        authors:
-          - "Royal Swedish Academy of Sciences"
-        date: 1921-11-01
-        awarder: Royal Swedish Academy of Sciences
-        url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
+    Education:
+      - institution: Soongsil University
+        area: School of Computer Science and Engineering
+        studyType: Bachelor's degree
+        start_date: 2014
+        end_date: 2020
 
-      - title: Max Planck Medal
-        authors:
-          - "German Physical Society"
-        date: 2029
-        awarder: German Physical Society
-        summary: Awarded for outstanding scientific achievement
-
-    Publications:
-      - title: Zur Elektrodynamik bewegter Körper
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-06-30
-        url: https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies
-        summary: It concerned an interpretation of the Michelson–Morley experiment and the properties of light and time. Special relativity incorporates the principle that the speed of light is the same for all inertial observers regardless of the state of motion of the source.
-
-      - title: Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-03-18
-        url: https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt
-        summary: In the second paper, he applied the quantum theory to light to explain the photoelectric effect. In particular, he used the idea of light quanta (photons) to explain experimental results, but stressed the importance of the experimental results. The importance of his work on the photoelectric effect earned him the Nobel Prize in Physics in 1921.
-
-      - title: Die Grundlage der allgemeinen Relativitätstheorie
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1916-03-20
-        url: https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie
-        summary: The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
+      - institution: Ssangyong Education Center
+        area: Software Developer Training Program (Java Spring)
+        studyType: Training course
+        start_date: 2021-05
+        end_date: 2021-11
 
     Skills:
-      - name: Physics
-        level: Master
-        icon: fa-solid fa-hashtag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
-
-    Languages:
-      - name: German
-        summary: "Native speaker"
-
-      - name: English
-        summary: "Fluent"
-
-    Interests:
-      - name: Physics
-        icon: fa-solid fa-tag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
+      - name: Programming Languages
+        icon: fa-solid fa-code
+        keywords: [C, C++, Python, Java, Algorithms (Baekjoon Online Judge Platinum 5)]
+      - name: Robotics & Learning
+        icon: fa-solid fa-robot
+        keywords: [Isaac Sim, Isaac Lab, MuJoCo, ROS 2, Nav2, VLA fine-tuning, Reinforcement learning (PPO)]
+      - name: Embedded & Automotive
+        icon: fa-solid fa-microchip
+        keywords: [A-SPICE, MISRA C, RTOS, Linux, CAN, LIN, MQTT, QML, Chromium, Android]
+      - name: AI & Servers
+        icon: fa-solid fa-server
+        keywords: [PyTorch, FastAPI, LangGraph, PostgreSQL, Docker, Locust]
+      - name: Tools
+        icon: fa-solid fa-screwdriver-wrench
+        keywords: [Git, GitHub Actions, Jenkins, gcov, cppcheck, Claude Code]
 
     Certificates:
-      - name: Machine Learning
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-location-dot
+      - name: Engineer Information Processing (Korean national certificate)
+        date: 2021-08
+        issuer: HRD Korea
+      - name: Craftsman Information Equipment Operation
+        date: 2016-12
+        issuer: HRD Korea
+      - name: Craftsman Information Processing
+        date: 2015-03
+        issuer: HRD Korea
 
-      - name: Quantum Computing
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-tag
-
-      - name: Quantum Information
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-envelope
-
-    Projects:
-      - name: Quantum Computing
-        summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
-        highlights:
-          - Quantum Teleportation
-          - Quantum Cryptography
-        start_date: 2018-01-01
-        end_date: 2018-01-01
-
-    References:
-      - name: Professor John Doe
-        icon: fa-solid fa-laptop
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
-
-      - name: Professor Jane Smith
-        icon: fa-solid fa-thumbtack
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+    Languages:
+      - name: Korean
+        summary: Native
+      - name: English
+        summary: Everyday conversation
+      - name: Japanese
+        summary: Basic

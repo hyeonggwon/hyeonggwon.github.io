@@ -1,0 +1,63 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+
+/* ---- 이 사이트에서 더한 것 ---- */
+
+/* 한글을 단어 중간에서 끊지 않는다 */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 카드 이미지는 16:9로 맞추고 제목은 줄인다 */
+.projects .card-img-top {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+
+.projects .card-title {
+  font-size: 1.35rem;
+}
+
+.projects h2.category {
+  color: var(--global-text-color-light);
+}
+
+/* 본문보다 좁은 동영상도 설명과 같이 가운데에 둔다 */
+figure video {
+  display: block;
+  margin-inline: auto;
+}

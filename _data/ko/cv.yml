@@ -1,0 +1,91 @@
+cv:
+  name: 김형권 (HyeongGwon Kim)
+  label: 임베디드 AI 엔지니어
+  website: https://hyeonggwon.github.io
+  summary: 델타엑스에서 휴머노이드 로봇이 물건을 집고, 들고, 옮기게 만드는 일을 시뮬레이션에서 하고 있습니다. 그전에는 차량용 GPS 펌웨어(RTOS/C)와 Chromium 기반 양산 차량용 브라우저(C++/QML)부터 AI 추론 파이프라인과 에이전트 서버까지, 하드웨어와 응용 소프트웨어 사이를 잇는 일을 했습니다.
+
+  sections:
+    Experience:
+      - company: 델타엑스
+        position: 임베디드 AI 엔지니어
+        start_date: 2026
+        highlights:
+          - "[G1-loco-manipulation-nav](/ko/projects/g1-loco-manipulation-nav/): 휴머노이드 로봇 Unitree G1이 선반의 상자를 지시받은 통까지 옮기도록 작업 지시, 길 찾기, 집기, 걷기를 하나로 잇는 구조를 설계하고 구현을 지시. 10번 시험에서 옮긴 횟수가 처음 연결했을 때 3번, 마지막에 9번 (재시도 포함, 시뮬레이션)"
+          - "[dex-locomotion](/ko/projects/dex-locomotion/): 다섯 손가락 손을 단 G1이 부품을 쥐고 걸어가 카메라에 비추게 만드는 프로젝트. 진행 중 (시뮬레이션)"
+          - "[push-and-fall-recovery](/ko/projects/push-and-fall-recovery/): ROBOTIS K1이 넘어진 뒤 스스로 일어나도록 강화학습. 64번 떨어뜨려 모두 일어남 (시뮬레이션)"
+          - "[AI 모델이 느리면 로봇은 얼마나 실패할까](/ko/projects/vla-latency/): 공개 벤치마크 LIBERO-Dynamic에서 계산 지연에 따른 VLA 모델의 성공률을 측정. 지연이 없을 때 71.7%, 450ms에서 23.1% (시뮬레이션)"
+          - "[운전자 부주의 감지 SW 설계·검증](/ko/projects/driver-monitoring-aspice/): A-SPICE CL1 획득(2026년 12월), SWE.2~SWE.6 담당. 아키텍처 설계서 공동 작성, 상세설계서 작성, 단위·통합·소프트웨어 검증의 문서와 시험 코드 작성, 실제 보드 시험 자동화 (C/C++)"
+
+      - company: (주)오비고
+        position: 소프트웨어 엔지니어
+        start_date: 2024-02
+        end_date: 2026
+        summary: 차량용 임베디드 소프트웨어와 AI 서버 개발
+        highlights:
+          - "[AI 브라우저 에이전트 서버](/ko/projects/ai-agent-server/): LangGraph 상태 머신으로 작업 상태를 관리하는 브라우저 조작 서버"
+          - "[AI 광고 서버](/ko/projects/ai-inference-pipeline/): 오디오에서 광고 넣을 지점을 찾는 다단계 추론 서버 설계와 구현, 정확도 80%(사람 평가)"
+          - "[ccNC 브라우저](/ko/projects/ccnc-browser/): Chromium 기반 양산 차량용 브라우저의 유지보수, 감상 모드 등 신기능 개발 (C++/QML)"
+          - "[르노 PickJoy](/ko/projects/pickjoy/): 양산차용 웹 게임 앱 개발, 출시 후 3개월간 이슈 리포트 0건"
+          - "[차량용 화상회의 앱](/ko/projects/ces-video-call/): CES 2025 시연용 Android 앱 개발"
+
+      - company: (주)유니크
+        position: 연구원
+        start_date: 2022-06
+        end_date: 2024-02
+        summary: 임베디드 펌웨어, 밸브 유량 자동 평가 시스템, MQTT 서버, Android 앱 개발
+        highlights:
+          - "[차량용 액추에이터 형상관리](/ko/projects/actuator-aspice-cm/): A-SPICE CL1 획득 프로젝트의 형상관리(CM) 담당. 버전·브랜치·저장소 관리, 베이스라인 설정, 형상 상태 점검과 보고서 작성, 형상 감사"
+          - "[차량용 GPS 펌웨어](/ko/projects/gps-firmware/): 데이터 소실률 10% 이상 → 6% 미만 (C/RTOS)"
+          - "[u-blox AGPS 펌웨어](/ko/projects/ublox-agps/): GPS 모듈에 위성 정보를 미리 넣는 AGPS와 NMEA 파서 구현 (C)"
+          - "[밸브 유량 자동 평가 시스템](/ko/projects/valve-flow-tester/): LIN 통신 기반 액추에이터 제어, 단독 개발, 평가 속도 1.5배 이상"
+          - "[농기계 텔레매틱스 서버](/ko/projects/mqtt-telematics/): MQTT로 받은 단말기 데이터를 해석해 저장 (Python/Docker)"
+          - "[차량 시트 제어 앱](/ko/projects/seat-control-app/): 시트와 발열체를 BLE로 조작하는 Android 앱 (Java)"
+
+    Education:
+      - institution: 숭실대학교
+        area: 컴퓨터학부
+        studyType: 학사
+        start_date: 2014
+        end_date: 2020
+
+      - institution: 쌍용교육센터
+        area: SW 개발자 양성과정 (Java Spring)
+        studyType: 교육 과정
+        start_date: 2021-05
+        end_date: 2021-11
+
+    Skills:
+      - name: 언어
+        icon: fa-solid fa-code
+        keywords: [C, C++, Python, Java, 알고리즘(백준 플래티넘 5)]
+      - name: 로봇·학습
+        icon: fa-solid fa-robot
+        keywords: [Isaac Sim, Isaac Lab, MuJoCo, ROS 2, Nav2, VLA 파인튜닝, 강화학습(PPO)]
+      - name: 임베디드·차량
+        icon: fa-solid fa-microchip
+        keywords: [A-SPICE, MISRA C, RTOS, Linux, CAN, LIN, MQTT, QML, Chromium, Android]
+      - name: AI·서버
+        icon: fa-solid fa-server
+        keywords: [PyTorch, FastAPI, LangGraph, PostgreSQL, Docker, Locust]
+      - name: 도구
+        icon: fa-solid fa-screwdriver-wrench
+        keywords: [Git, GitHub Actions, Jenkins, gcov, cppcheck, Claude Code]
+
+    Certificates:
+      - name: 정보처리기사
+        date: 2021-08
+        issuer: 한국산업인력공단
+      - name: 정보기기운용기능사
+        date: 2016-12
+        issuer: 한국산업인력공단
+      - name: 정보처리기능사
+        date: 2015-03
+        issuer: 한국산업인력공단
+
+    Languages:
+      - name: 한국어
+        summary: 모국어
+      - name: 영어
+        summary: 일상 회화
+      - name: 일본어
+        summary: 기초
